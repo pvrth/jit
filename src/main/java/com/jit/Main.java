@@ -1,6 +1,10 @@
 package com.jit;
 
-class Main{
+import com.jit.commands.InitCommand;
+
+import java.io.IOException;
+
+public class Main{
 
 	public static void main(String[] args){
 		if(args.length == 0){
@@ -8,19 +12,21 @@ class Main{
 		}
 
 		String command = args[0];
+		try{
+			switch(command){
 
-		switch(command){
-			
-			case "init" -> {
-				System.out.println("Init command");
+				case "init" -> {
+					System.out.println("Init command");
+				}
+
+				default -> System.out.println(
+						"Unknown Command" + command
+				   	);
 			}
 
-			default -> System.out.println(
-					"Unknown Command" + command
-				   );
-			
+		} catch(IOException e){
+			System.err.println("JIT Error : " + e.getMessage());
 		}
-	
 	}
 
 }
