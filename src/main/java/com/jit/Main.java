@@ -2,21 +2,20 @@ package com.jit;
 
 import com.jit.commands.InitCommand;
 
-import java.io.IOException;
-
 public class Main{
 
 	public static void main(String[] args){
 		if(args.length == 0){
 			System.out.println("Usage jit <commands>");
+			return;
 		}
 
 		String command = args[0];
-		try{
 			switch(command){
 
 				case "init" -> {
-					System.out.println("Init command");
+					InitCommand initCommand = new InitCommand();
+					initCommand.execute();
 				}
 
 				default -> System.out.println(
@@ -24,9 +23,6 @@ public class Main{
 				   	);
 			}
 
-		} catch(IOException e){
-			System.err.println("JIT Error : " + e.getMessage());
-		}
 	}
 
 }

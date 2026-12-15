@@ -1,0 +1,4 @@
+com/jit/Main.class
+com/jit/core/RepositoryInitializer.class
+com/jit/core/Repository.class
+com/jit/commands/InitCommand.class
