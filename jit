@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+
+set -e
+
+PROJECT_DIR="$(cd -- "${BASH_SOURCE[0]}")" && pwd)"
+
+exec java -cp "$PROJECT_DIR/target/jit-1.0-SNAPSHOT.jar" com.jit.Main "$@"
